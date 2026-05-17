@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShiftChange — Side Gigs & Online Businesses for ER/Urgent Care Clinicians</title>
+<meta name="description" content="Build a side gig or online business outside the hospital. ShiftChange helps ER and urgent care clinicians gain clarity, momentum, and community to create more freedom and flexibility.">
+<style>
+/* ---------- TOKENS ---------- */
+:root{
+  --bg:#FAFAF8;
+  --bg-2:#F2F2EE;
+  --ink:#0A1F44;
+  --gray:#6B7280;
+  --gray-line:rgba(10,31,68,.10);
+  --blue:#2563EB;
+  --blue-deep:#1E40AF;
+  --blue-soft:#DBE7FF;
+  --navy:#0A1F44;
+  --white:#FFFFFF;
+  --green:#10B981;
+  --green-soft:#7CFFB2;
+  --red:#EF4444;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Helvetica Neue","Helvetica","Arial",-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  overflow-x:hidden;
+  font-weight:400;
+  line-height:1.5;
+  letter-spacing:-0.01em;
+}
+
+/* ---------- REVEAL SYSTEM ---------- */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ---------- TOP TICKER ---------- */
+.top-ticker{
+  position:fixed;top:0;left:0;right:0;
+  background:var(--navy);color:rgba(255,255,255,.85);
+  font-size:11px;letter-spacing:0.14em;font-weight:500;
+  padding:9px 0;overflow:hidden;white-space:nowrap;
+  z-index:200;
+}
+.ticker-track{display:inline-block;animation:marquee 42s linear infinite;padding-left:100%}
+.ticker-track span{margin:0 28px}
+.ticker-track .dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.4);vertical-align:middle;margin:0 18px}
+.ticker-track .live{color:var(--green-soft)}
+.ticker-track .live::before{content:"●";margin-right:8px;animation:blink 1.5s infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:fixed;top:34px;left:0;right:0;z-index:150;
+  padding:16px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  background:rgba(250,250,248,.72);
+  border-bottom:1px solid var(--gray-line);
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;letter-spacing:-0.02em}
+.logo-wrap{position:relative;width:32px;height:32px}
+.logo-mark{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--ink);color:var(--bg);
+  display:grid;place-items:center;
+  font-size:14px;font-weight:700;position:relative;z-index:2;
+}
+.logo-ring{
+  position:absolute;inset:-4px;border-radius:50%;
+  border:1px dashed rgba(10,31,68,.25);
+  animation:spin 14s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo-text{font-size:17px;letter-spacing:-0.025em}
+.nav-links{display:flex;gap:30px;align-items:center;font-size:13px;font-weight:500}
+.nav-links a{color:var(--ink);text-decoration:none;opacity:.75;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.cta-mini{
+  background:var(--ink);color:var(--bg);
+  padding:9px 18px;border-radius:999px;
+  text-decoration:none;font-size:13px;font-weight:500;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:all .3s;
+}
+.cta-mini:hover{background:var(--blue)}
+.cta-mini .pulse{
+  width:6px;height:6px;border-radius:50%;background:var(--green-soft);
+  animation:pulseDot 1.6s ease-in-out infinite;
+}
+@keyframes pulseDot{
+  0%,100%{box-shadow:0 0 0 0 rgba(124,255,178,.7)}
+  50%{box-shadow:0 0 0 8px rgba(124,255,178,0)}
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  padding:160px 32px 120px;
+  min-height:100vh;
+  overflow:hidden;
+  background:var(--bg);
+}
+
+/* MOTION BACKGROUND - Money + Medical theme */
+.motion-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+
+/* ECG/Heartbeat lines */
+.ecg-line{
+  position:absolute;left:0;width:200%;height:120px;
+  opacity:.18;
+}
+.ecg-line svg{width:100%;height:100%;display:block}
+.ecg-line path{
+  fill:none;stroke:var(--blue);stroke-width:1.5;
+}
+.ecg-1{top:18%;animation:ecgFlow 14s linear infinite}
+.ecg-2{top:55%;animation:ecgFlow 20s linear infinite reverse;opacity:.12}
+.ecg-3{top:78%;animation:ecgFlow 18s linear infinite;opacity:.10}
+@keyframes ecgFlow{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* Stock chart rising line */
+.stock-chart{
+  position:absolute;bottom:8%;right:-5%;
+  width:50%;height:200px;opacity:.16;
+}
+.stock-chart svg{width:100%;height:100%}
+.stock-chart path{
+  fill:none;stroke:var(--green);stroke-width:1.5;
+  stroke-dasharray:8 4;
+  animation:stockGrow 6s ease-in-out infinite alternate;
+}
+@keyframes stockGrow{
+  from{stroke-dashoffset:0}
+  to{stroke-dashoffset:-200}
+}
+
+/* Floating money + medical icons */
+.float-icon{
+  position:absolute;
+  font-weight:700;
+  color:var(--blue);
+  opacity:.12;
+  user-select:none;
+  pointer-events:none;
+}
+.float-icon.med{color:var(--red);opacity:.10}
+.float-icon.coin{
+  color:transparent;
+  border:2px solid var(--blue);
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-size:60%;opacity:.12;
+}
+.float-icon.coin::before{content:"$";color:var(--blue);font-size:140%;font-weight:700}
+.float-icon.pill{
+  background:var(--blue);
+  border-radius:999px;
+  opacity:.08;
+}
+
+/* Position individual icons */
+.fi-1{top:12%;left:8%;font-size:80px;animation:floatDrift 12s ease-in-out infinite}
+.fi-2{top:22%;left:88%;font-size:54px;animation:floatDrift 14s ease-in-out infinite reverse}
+.fi-3{top:62%;left:12%;font-size:96px;animation:floatDrift 16s ease-in-out infinite 2s}
+.fi-4{top:78%;left:42%;font-size:42px;animation:floatDrift 11s ease-in-out infinite 1s}
+.fi-5{top:38%;left:55%;font-size:64px;animation:floatDrift 13s ease-in-out infinite reverse}
+.fi-6{top:48%;left:75%;font-size:50px;animation:floatDrift 15s ease-in-out infinite 3s}
+.fi-7{top:18%;left:45%;font-size:38px;animation:floatDrift 17s ease-in-out infinite reverse}
+.fi-8{top:85%;left:85%;font-size:48px;animation:floatDrift 14s ease-in-out infinite 1.5s}
+.fi-9{top:32%;left:25%;width:80px;height:30px;animation:floatDrift 13s ease-in-out infinite}
+.fi-10{top:70%;left:62%;width:60px;height:22px;animation:floatDrift 11s ease-in-out infinite reverse}
+
+@keyframes floatDrift{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  33%{transform:translate(20px,-25px) rotate(8deg)}
+  66%{transform:translate(-15px,15px) rotate(-5deg)}
+}
+
+/* Heart pulse */
+.heart-pulse{
+  position:absolute;top:30%;right:10%;
+  width:60px;height:60px;opacity:.18;
+}
+.heart-pulse svg{width:100%;height:100%;animation:heartbeat 1.2s ease-in-out infinite}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  25%{transform:scale(1.15)}
+  50%{transform:scale(1)}
+  75%{transform:scale(1.08)}
+}
+
+.orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);mix-blend-mode:multiply}
+.orb-1{width:520px;height:520px;background:var(--blue);opacity:.18;top:-120px;left:-100px;animation:orbFloat 20s ease-in-out infinite}
+.orb-2{width:420px;height:420px;background:var(--blue-deep);opacity:.14;top:30%;right:-80px;animation:orbFloat 24s ease-in-out infinite reverse}
+.orb-3{width:340px;height:340px;background:var(--green);opacity:.08;bottom:-80px;left:35%;animation:orbFloat 28s ease-in-out infinite}
+@keyframes orbFloat{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(40px,-30px) scale(1.08)}
+  66%{transform:translate(-30px,40px) scale(.95)}
+}
+
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1300px;margin:0 auto;
+  display:grid;grid-template-columns:1.15fr 1fr;
+  gap:80px;align-items:center;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:var(--blue);
+  padding:8px 14px;border:1px solid rgba(37,99,235,.25);
+  border-radius:999px;background:rgba(255,255,255,.6);
+  margin-bottom:36px;
+  animation:fadeUp 1s .1s both;
+}
+.hero-tag .blink{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:blink 1.4s infinite}
+
+.hero h1{
+  font-size:clamp(44px,7vw,96px);
+  line-height:0.96;letter-spacing:-0.045em;
+  color:var(--ink);font-weight:700;max-width:14ch;
+}
+.hero h1 .word{display:inline-block;animation:wordReveal .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .word:nth-child(1){animation-delay:.1s}
+.hero h1 .word:nth-child(2){animation-delay:.16s}
+.hero h1 .word:nth-child(3){animation-delay:.22s}
+.hero h1 .word:nth-child(4){animation-delay:.28s}
+.hero h1 .word:nth-child(5){animation-delay:.34s}
+.hero h1 .word:nth-child(6){animation-delay:.4s}
+.hero h1 .word:nth-child(7){animation-delay:.46s}
+.hero h1 .word:nth-child(8){animation-delay:.52s}
+.hero h1 .word:nth-child(9){animation-delay:.58s}
+.hero h1 .word:nth-child(10){animation-delay:.64s}
+@keyframes wordReveal{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero h1 .accent{color:var(--blue);position:relative;display:inline-block}
+.hero h1 .accent::after{
+  content:"";position:absolute;left:0;right:0;bottom:6%;height:3px;
+  background:var(--green);transform-origin:left;transform:scaleX(0);
+  animation:drawUnderline 1.2s 1.6s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes drawUnderline{to{transform:scaleX(1)}}
+
+.hero-sub{
+  font-size:19px;line-height:1.55;
+  color:var(--gray);max-width:520px;margin:34px 0 14px;
+  letter-spacing:-0.015em;animation:fadeUp 1s 1s both;
+}
+.hero-sub strong{color:var(--ink);font-weight:600}
+
+.hero-cta-row{display:flex;align-items:center;gap:20px;margin-top:32px;animation:fadeUp 1s 1.2s both;flex-wrap:wrap}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--ink);color:var(--bg);
+  padding:15px 26px;border-radius:999px;
+  text-decoration:none;font-weight:500;
+  font-size:15px;letter-spacing:-0.015em;
+  position:relative;overflow:hidden;
+  transition:transform .25s;
+}
+.btn-primary::before{
+  content:"";position:absolute;inset:0;background:var(--blue);
+  transform:translateY(101%);transition:transform .35s cubic-bezier(.7,0,.3,1);
+}
+.btn-primary span,.btn-primary svg{position:relative;z-index:2}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-primary:hover::before{transform:translateY(0)}
+.btn-trust{font-size:14px;color:var(--gray)}
+
+/* ---------- CUSTOM COURSE MOCKUP ---------- */
+.hero-visual{position:relative;animation:fadeUp 1.2s .8s both}
+.course-mockup{
+  position:relative;
+  background:var(--white);
+  border-radius:18px;overflow:hidden;
+  box-shadow:0 30px 70px -20px rgba(10,31,68,.35), 0 0 0 1px rgba(10,31,68,.06);
+  animation:cardFloat 8s ease-in-out infinite;
+}
+@keyframes cardFloat{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-14px) rotate(-.4deg)}
+}
+
+.course-chrome{
+  display:flex;align-items:center;gap:6px;
+  padding:14px 18px;background:#F5F5F2;
+  border-bottom:1px solid var(--gray-line);
+}
+.course-chrome .traffic{display:flex;gap:6px}
+.course-chrome .traffic span{width:11px;height:11px;border-radius:50%;background:#D4D4D0}
+.course-chrome .traffic span:nth-child(1){background:#FF5F57}
+.course-chrome .traffic span:nth-child(2){background:#FEBC2E}
+.course-chrome .traffic span:nth-child(3){background:#28C840}
+.course-chrome .url{
+  flex:1;text-align:center;
+  font-size:11px;color:var(--gray);
+  background:var(--white);padding:5px 12px;border-radius:6px;
+  border:1px solid var(--gray-line);letter-spacing:-0.005em;
+}
+.course-chrome .url::before{content:"🔒 ";font-size:9px;opacity:.6}
+
+.course-video{
+  position:relative;
+  aspect-ratio:16/9;
+  background:linear-gradient(135deg,#0A1F44 0%,#1E40AF 50%,#2563EB 100%);
+  overflow:hidden;
+}
+.course-video::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 30%,rgba(124,255,178,.2),transparent 50%);
+}
+.course-video::after{
+  content:"";position:absolute;
+  width:200%;height:200%;top:-50%;left:-50%;
+  background-image:
+    linear-gradient(0deg,rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:40px 40px;
+  animation:gridSlide 20s linear infinite;
+}
+@keyframes gridSlide{
+  from{transform:translate(0,0)}
+  to{transform:translate(-40px,-40px)}
+}
+
+.video-overlay{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:20px;
+}
+.video-top{display:flex;justify-content:space-between;align-items:flex-start}
+.live-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(0,0,0,.5);color:#FFF;
+  padding:5px 10px;border-radius:6px;
+  font-size:10px;font-weight:600;letter-spacing:.1em;
+  backdrop-filter:blur(8px);
+}
+.live-badge::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:#FF3B30;
+  animation:blink 1.2s infinite;
+}
+.viewers{
+  background:rgba(0,0,0,.5);color:#FFF;
+  padding:5px 10px;border-radius:6px;
+  font-size:10px;font-weight:500;backdrop-filter:blur(8px);
+  display:inline-flex;align-items:center;gap:5px;
+}
+.viewers .dot{
+  width:5px;height:5px;border-radius:50%;background:var(--green-soft);
+  animation:pulseDot 1.6s infinite;
+}
+
+.video-center{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.play-btn{
+  width:72px;height:72px;border-radius:50%;
+  background:rgba(255,255,255,.95);
+  display:grid;place-items:center;
+  position:relative;
+  animation:playPulse 2s ease-in-out infinite;
+}
+.play-btn::before{
+  content:"";position:absolute;inset:-8px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.3);
+  animation:playRing 2s ease-out infinite;
+}
+.play-btn::after{
+  content:"";position:absolute;inset:-16px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);
+  animation:playRing 2s ease-out infinite .5s;
+}
+@keyframes playPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
+@keyframes playRing{
+  0%{transform:scale(.9);opacity:.8}
+  100%{transform:scale(1.4);opacity:0}
+}
+.play-btn svg{width:26px;height:26px;margin-left:4px;color:var(--ink)}
+
+.video-title-block{text-align:center;color:#FFF}
+.video-title-block .preheader{
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--green-soft);font-weight:600;opacity:.9;
+}
+.video-title-block .title{
+  font-size:18px;font-weight:700;letter-spacing:-0.02em;margin-top:4px;
+}
+
+.video-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.progress-row{flex:1;display:flex;align-items:center;gap:10px}
+.timestamp{color:#FFF;font-size:10px;font-weight:600;font-variant-numeric:tabular-nums}
+.progress-bar{
+  flex:1;height:3px;background:rgba(255,255,255,.25);
+  border-radius:999px;overflow:hidden;position:relative;
+}
+.progress-fill{
+  position:absolute;left:0;top:0;bottom:0;
+  background:var(--green-soft);border-radius:999px;
+  width:62%;animation:progressGrow 6s ease-in-out infinite alternate;
+}
+@keyframes progressGrow{
+  0%{width:18%}
+  100%{width:78%}
+}
+.progress-fill::after{
+  content:"";position:absolute;right:-3px;top:50%;transform:translateY(-50%);
+  width:9px;height:9px;border-radius:50%;background:var(--green-soft);
+  box-shadow:0 0 0 4px rgba(124,255,178,.3);
+}
+
+/* Course body */
+.course-body{padding:22px}
+.course-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.course-name{font-size:17px;font-weight:700;letter-spacing:-0.025em;color:var(--ink)}
+.course-instructor{font-size:11px;color:var(--gray);margin-top:2px;font-weight:500}
+.course-stats{display:flex;gap:14px;text-align:right}
+.course-stats .s{font-size:10px;color:var(--gray);letter-spacing:.05em;text-transform:uppercase}
+.course-stats .v{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+
+.modules-list{display:flex;flex-direction:column;gap:6px}
+.module{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:8px;
+  font-size:12.5px;font-weight:500;color:var(--ink);
+  background:var(--bg-2);transition:background .3s;
+}
+.module .check{
+  width:16px;height:16px;border-radius:50%;
+  background:var(--green);color:#FFF;
+  display:grid;place-items:center;font-size:10px;flex-shrink:0;
+}
+.module.active{background:rgba(37,99,235,.08);color:var(--blue)}
+.module.active .check{background:var(--blue);animation:pulseRing 1.6s infinite}
+.module.locked{opacity:.5}
+.module.locked .check{background:transparent;border:1.5px solid var(--gray)}
+.module.locked .check::before{content:""}
+.module .label{flex:1;letter-spacing:-0.01em}
+.module .duration{font-size:10px;color:var(--gray);font-weight:500;font-variant-numeric:tabular-nums}
+@keyframes pulseRing{
+  0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.5)}
+  50%{box-shadow:0 0 0 6px rgba(37,99,235,0)}
+}
+
+/* Floating stat pills near course */
+.hero-floater{
+  position:absolute;
+  font-size:11px;letter-spacing:.04em;font-weight:600;
+  color:var(--ink);
+  padding:10px 14px;border-radius:12px;
+  background:var(--white);
+  border:1px solid var(--gray-line);
+  box-shadow:0 12px 30px -8px rgba(10,31,68,.18);
+  z-index:4;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-floater.f1{bottom:30px;left:-30px;animation:floatA 5s ease-in-out infinite}
+.hero-floater.f2{top:38%;right:-40px;animation:floatA 6s ease-in-out infinite .8s}
+@keyframes floatA{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+.hero-floater .num{
+  color:var(--blue);font-weight:700;font-size:18px;
+  letter-spacing:-0.02em;
+}
+.hero-floater .icon{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(37,99,235,.1);color:var(--blue);
+  display:grid;place-items:center;font-size:14px;
+}
+
+/* ---------- VALUES MARQUEE ---------- */
+.values-marquee{
+  padding:40px 0;background:var(--ink);color:var(--bg);
+  overflow:hidden;border-top:1px solid rgba(255,255,255,.08);position:relative;
+}
+.values-marquee::before{
+  content:"";position:absolute;left:0;right:0;top:50%;height:1px;
+  background:rgba(255,255,255,.06);
+}
+.values-track{display:flex;gap:80px;animation:marquee 30s linear infinite;white-space:nowrap}
+.values-track span{
+  font-size:56px;line-height:1;letter-spacing:-0.04em;font-weight:600;
+  display:inline-flex;align-items:center;gap:80px;
+}
+.values-track span::after{
+  content:"";display:inline-block;width:10px;height:10px;border-radius:50%;
+  background:var(--blue);animation:spin 6s linear infinite;
+}
+
+/* ---------- AFFIRMATION ---------- */
+.affirmation{
+  padding:140px 32px;
+  background:var(--bg);
+  position:relative;overflow:hidden;
+}
+.affirmation .motion-bg .float-icon{opacity:.07}
+.aff-grid{
+  max-width:1300px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  position:relative;z-index:2;
+}
+.aff-text h2{
+  font-size:clamp(36px,4.8vw,64px);
+  line-height:1.02;letter-spacing:-0.04em;
+  color:var(--ink);font-weight:700;max-width:13ch;
+}
+.aff-text h2 .accent{color:var(--blue)}
+.aff-text > p{
+  font-size:18px;line-height:1.6;color:var(--gray);
+  margin-top:28px;max-width:500px;
+}
+.aff-text .belief{
+  margin-top:32px;padding:24px 26px;
+  background:var(--white);border:1px solid var(--gray-line);
+  border-radius:14px;font-size:16px;line-height:1.55;color:var(--ink);
+  font-weight:500;position:relative;
+}
+.aff-text .belief::before{
+  content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;
+  background:var(--blue);border-radius:14px 0 0 14px;
+}
+
+.aff-visual{position:relative}
+.aff-image{
+  position:relative;border-radius:18px;overflow:hidden;
+  aspect-ratio:4/5;
+  box-shadow:0 20px 50px -15px rgba(10,31,68,.25);
+}
+.aff-image img{width:100%;height:100%;object-fit:cover;animation:imgZoom 14s ease-in-out infinite alternate}
+@keyframes imgZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+
+.ticker-pill{
+  position:absolute;bottom:28px;left:-30px;
+  background:var(--white);padding:14px 22px;border-radius:14px;
+  border:1px solid var(--gray-line);
+  box-shadow:0 12px 30px -8px rgba(10,31,68,.18);
+  display:flex;align-items:center;gap:14px;
+  font-size:20px;font-weight:600;letter-spacing:-0.02em;
+}
+.ticker-pill .label{
+  font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:600;
+  color:var(--blue);padding-right:14px;
+  border-right:1px solid var(--gray-line);line-height:1.3;
+}
+.ticker-pill .vertical{height:28px;overflow:hidden;min-width:150px}
+.ticker-pill .vertical-track{animation:tickerV 8s steps(5) infinite}
+.ticker-pill .vertical-track div{height:28px;line-height:28px;color:var(--ink)}
+@keyframes tickerV{0%{transform:translateY(0)}100%{transform:translateY(-140px)}}
+
+.aff-deco-corner{
+  position:absolute;top:-15px;right:-15px;
+  width:130px;height:130px;
+  border:1px dashed rgba(37,99,235,.4);
+  border-radius:50%;animation:spin 30s linear infinite;
+}
+.aff-deco-corner::after{
+  content:"";position:absolute;top:-5px;left:50%;
+  width:10px;height:10px;border-radius:50%;background:var(--blue);
+}
+
+/* ---------- PILLARS ---------- */
+.pillars{
+  padding:120px 32px;background:var(--ink);color:var(--bg);
+  position:relative;overflow:hidden;
+}
+.pillars .motion-bg .float-icon{color:#7AA5FF;opacity:.06}
+.pillars .motion-bg .float-icon.med{color:#FF6B6B;opacity:.05}
+.pillars .ecg-line path{stroke:#7AA5FF;opacity:1}
+.pillars-head{max-width:1300px;margin:0 auto 70px;position:relative;z-index:2}
+.pillars-head .label{
+  font-size:11px;letter-spacing:.18em;
+  color:rgba(255,255,255,.55);text-transform:uppercase;
+  margin-bottom:20px;display:block;font-weight:600;
+}
+.pillars-head h2{
+  font-size:clamp(36px,5vw,68px);line-height:1.02;
+  letter-spacing:-0.04em;max-width:900px;font-weight:700;
+}
+.pillars-head h2 .accent{color:#7AA5FF}
+.pillar-grid{
+  max-width:1300px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  position:relative;z-index:2;
+}
+.pillar{
+  position:relative;padding:36px 30px;
+  border:1px solid rgba(255,255,255,.10);border-radius:18px;
+  background:rgba(255,255,255,.025);overflow:hidden;
+  transition:all .4s;
+}
+.pillar::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 100% 0,rgba(122,165,255,.12),transparent 60%);
+  opacity:.6;transition:opacity .4s;
+}
+.pillar:hover{transform:translateY(-4px);border-color:rgba(122,165,255,.3)}
+.pillar:hover::before{opacity:1}
+.pillar-num{
+  font-size:11px;letter-spacing:.14em;
+  color:rgba(255,255,255,.55);font-weight:600;text-transform:uppercase;
+}
+.pillar-icon{
+  width:44px;height:44px;margin:24px 0 28px;
+  border:1px solid rgba(255,255,255,.15);border-radius:10px;
+  display:grid;place-items:center;
+}
+.pillar-icon svg{width:22px;height:22px;color:#7AA5FF}
+.pillar:nth-child(1) .pillar-icon svg{animation:iconPulse 3s ease-in-out infinite}
+.pillar:nth-child(2) .pillar-icon svg{animation:iconWiggle 3s ease-in-out infinite}
+.pillar:nth-child(3) .pillar-icon svg{animation:iconSpin 8s linear infinite}
+@keyframes iconPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes iconWiggle{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes iconSpin{to{transform:rotate(360deg)}}
+.pillar h3{font-size:30px;font-weight:600;letter-spacing:-0.03em;color:var(--bg);margin-bottom:14px}
+.pillar p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.7)}
+
+/* ---------- OFFERINGS ---------- */
+.offerings{padding:140px 32px;background:var(--bg);position:relative;overflow:hidden}
+.offerings .motion-bg .float-icon{opacity:.05}
+.offerings-inner{max-width:1300px;margin:0 auto;position:relative;z-index:2}
+.offerings-head{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:80px;gap:60px;flex-wrap:wrap;
+}
+.offerings-head h2{font-size:clamp(36px,5vw,68px);line-height:1;letter-spacing:-0.04em;color:var(--ink);font-weight:700}
+.offerings-head h2 .accent{color:var(--blue)}
+.offerings-head .head-side{font-size:15px;color:var(--gray);max-width:340px;line-height:1.55}
+
+.offer{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;padding:60px 0;
+  border-top:1px solid var(--gray-line);position:relative;
+}
+.offer:last-child{border-bottom:1px solid var(--gray-line)}
+.offer-num{
+  position:absolute;top:50px;right:0;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--blue);font-weight:600;
+}
+.offer-img{
+  position:relative;border-radius:16px;overflow:hidden;
+  aspect-ratio:5/4;box-shadow:0 12px 30px -10px rgba(10,31,68,.18);
+}
+.offer-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s ease}
+.offer:hover .offer-img img{transform:scale(1.04)}
+.offer.reverse .offer-img{order:2}
+.offer h3{
+  font-size:clamp(32px,4.2vw,52px);line-height:1.02;
+  letter-spacing:-0.04em;color:var(--ink);margin-bottom:20px;font-weight:700;max-width:12ch;
+}
+.offer h3 .accent{color:var(--blue)}
+.offer p{font-size:16px;line-height:1.65;color:var(--gray);margin-bottom:14px;max-width:46ch}
+.offer .price{
+  font-size:24px;font-weight:700;color:var(--ink);
+  margin:22px 0 4px;letter-spacing:-0.025em;
+  display:flex;align-items:baseline;gap:10px;
+}
+.offer .price small{font-size:14px;font-weight:400;color:var(--gray)}
+.offer .btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:transparent;color:var(--ink);padding:13px 22px;
+  border-radius:999px;text-decoration:none;font-weight:500;font-size:14px;
+  border:1px solid var(--ink);transition:all .3s;margin-top:14px;
+}
+.offer .btn:hover{background:var(--ink);color:var(--bg)}
+.offer .btn svg{transition:transform .3s}
+.offer .btn:hover svg{transform:translateX(4px)}
+
+/* ---------- WORK WITH ME ---------- */
+.work{padding:120px 32px;background:var(--bg-2);position:relative;overflow:hidden}
+.work .motion-bg .float-icon{opacity:.06}
+.work-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(37,99,235,.08),transparent 60%)}
+.work-inner{max-width:1300px;margin:0 auto;position:relative;z-index:2}
+.work h2{
+  font-size:clamp(40px,5.6vw,80px);line-height:1;
+  letter-spacing:-0.045em;color:var(--ink);text-align:center;
+  margin-bottom:18px;font-weight:700;
+}
+.work h2 .accent{color:var(--blue)}
+.work-sub{text-align:center;font-size:17px;color:var(--gray);max-width:520px;margin:0 auto 70px}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work-card{
+  background:var(--white);border-radius:18px;
+  padding:36px 30px 30px;position:relative;overflow:hidden;
+  transition:transform .35s,box-shadow .35s;
+  border:1px solid var(--gray-line);
+  display:flex;flex-direction:column;justify-content:space-between;
+  min-height:240px;text-decoration:none;color:inherit;
+}
+.work-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -15px rgba(10,31,68,.18)}
+.work-card .step{
+  font-size:11px;letter-spacing:.14em;color:var(--blue);
+  margin-bottom:24px;font-weight:600;text-transform:uppercase;
+}
+.work-card h3{font-size:32px;line-height:1;color:var(--ink);margin-bottom:30px;font-weight:600;letter-spacing:-0.03em}
+.work-card .arrow{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--ink);color:var(--bg);
+  display:grid;place-items:center;transition:all .3s;align-self:flex-start;
+}
+.work-card:hover .arrow{background:var(--blue);transform:rotate(-45deg)}
+
+/* ---------- TESTIMONIALS ---------- */
+.testimonials{padding:120px 0 140px;background:var(--ink);color:var(--bg);overflow:hidden;position:relative}
+.testimonials .motion-bg .float-icon{color:#7AA5FF;opacity:.05}
+.testimonials .ecg-line path{stroke:#7AA5FF}
+.testimonials-head{
+  max-width:1300px;margin:0 auto 60px;padding:0 32px;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  flex-wrap:wrap;gap:30px;position:relative;z-index:2;
+}
+.testimonials-head h2{font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-0.04em;font-weight:700;max-width:18ch}
+.testimonials-head h2 .accent{color:#7AA5FF}
+.testimonials-head .count{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:600}
+.test-marquee{display:flex;gap:20px;animation:marquee 65s linear infinite;width:max-content;padding:0 10px;position:relative;z-index:2}
+.test-marquee:hover{animation-play-state:paused}
+.test-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.10);border-radius:18px;
+  padding:32px;width:440px;flex-shrink:0;
+  backdrop-filter:blur(10px);display:flex;flex-direction:column;
+}
+.test-card .quote-mark{font-size:48px;line-height:.4;color:#7AA5FF;font-weight:700;margin-bottom:18px}
+.test-card p{font-size:14.5px;line-height:1.62;color:rgba(255,255,255,.82);flex:1;margin-bottom:26px}
+.test-card .who{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)}
+.test-card .who img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.test-card .who-name{font-size:15px;font-weight:600;letter-spacing:-0.015em}
+.test-card .who-role{font-size:11px;color:rgba(255,255,255,.55);margin-top:3px;font-weight:500;letter-spacing:.04em}
+
+/* ---------- ABOUT ---------- */
+.about{padding:140px 32px;background:var(--bg);position:relative;overflow:hidden}
+.about .motion-bg .float-icon{opacity:.06}
+.about-inner{
+  max-width:1300px;margin:0 auto;
+  display:grid;grid-template-columns:.95fr 1.1fr;gap:80px;align-items:center;
+  position:relative;z-index:2;
+}
+.about-visual{position:relative}
+.about-img{
+  border-radius:18px;overflow:hidden;aspect-ratio:4/5;
+  box-shadow:0 25px 60px -20px rgba(10,31,68,.35);position:relative;
+}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-badge{
+  position:absolute;bottom:-25px;right:-25px;
+  width:120px;height:120px;
+  background:var(--blue);color:var(--bg);
+  border-radius:50%;display:grid;place-items:center;
+  text-align:center;font-size:13px;line-height:1.25;
+  font-weight:600;animation:spin 22s linear infinite;padding:18px;
+}
+.about-text .label{font-size:11px;letter-spacing:.18em;color:var(--blue);text-transform:uppercase;margin-bottom:22px;display:block;font-weight:600}
+.about-text h2{font-size:clamp(40px,5.6vw,76px);line-height:1;letter-spacing:-0.045em;color:var(--ink);margin-bottom:30px;font-weight:700}
+.about-text h2 .accent{color:var(--blue)}
+.about-text p{font-size:16px;line-height:1.7;color:var(--gray);margin-bottom:18px;max-width:56ch}
+.about-quote{font-size:20px;color:var(--ink);padding:24px 0 24px 24px;border-left:2px solid var(--blue);margin:30px 0 0;font-weight:500;letter-spacing:-0.02em;line-height:1.4}
+
+/* ---------- STATS ---------- */
+.stats{padding:80px 32px;background:var(--bg-2);border-top:1px solid var(--gray-line);border-bottom:1px solid var(--gray-line);position:relative;overflow:hidden}
+.stats .motion-bg .float-icon{opacity:.06}
+.stats-inner{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative;z-index:2}
+.stat{text-align:center;position:relative}
+.stat:not(:last-child)::after{content:"";position:absolute;right:-20px;top:20%;bottom:20%;width:1px;background:var(--gray-line)}
+.stat .num{
+  font-size:clamp(56px,8vw,120px);line-height:1;color:var(--ink);
+  font-weight:700;letter-spacing:-0.055em;display:block;font-variant-numeric:tabular-nums;
+}
+.stat .num .accent{color:var(--blue)}
+.stat .label{font-size:11px;letter-spacing:.18em;color:var(--gray);text-transform:uppercase;font-weight:600;margin-top:14px;display:block}
+
+/* ---------- MASTERCLASS ---------- */
+.masterclass{padding:120px 32px;background:var(--ink);color:var(--bg);position:relative;overflow:hidden}
+.masterclass .motion-bg .float-icon{color:#7AA5FF;opacity:.06}
+.masterclass .ecg-line path{stroke:#7AA5FF}
+.master-orb{
+  position:absolute;width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,var(--blue),transparent 70%);
+  filter:blur(80px);opacity:.35;
+  top:-200px;right:-200px;animation:orbFloat 18s ease-in-out infinite;
+}
+.master-inner{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center;position:relative;z-index:2}
+.master-mockup{position:relative;animation:cardFloat 9s ease-in-out infinite}
+.master-text .label{font-size:11px;letter-spacing:.18em;color:rgba(255,255,255,.7);margin-bottom:24px;display:flex;align-items:center;gap:10px;font-weight:600;text-transform:uppercase}
+.master-text .label .dot{width:7px;height:7px;border-radius:50%;background:var(--green-soft);animation:pulseDot 1.6s ease-in-out infinite}
+.master-text h2{font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-0.045em;font-weight:700;margin-bottom:24px}
+.master-text h2 .accent{color:#7AA5FF}
+.master-text p{font-size:17px;line-height:1.6;color:rgba(255,255,255,.78);margin-bottom:30px;max-width:480px}
+.master-text .duration{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.8);
+  padding:7px 12px;border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;margin-right:10px;font-weight:600;text-transform:uppercase;
+}
+
+/* ---------- GIANT BRAND ---------- */
+.giant-brand{padding:80px 0 40px;background:var(--bg);overflow:hidden;position:relative}
+.giant-brand-text{font-size:clamp(80px,18vw,260px);line-height:.9;color:var(--ink);text-align:center;letter-spacing:-0.06em;font-weight:700;white-space:nowrap;animation:slowDrift 20s ease-in-out infinite}
+.giant-brand-text .accent{color:var(--blue)}
+@keyframes slowDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(-3%)}}
+
+/* ---------- FOOTER ---------- */
+footer{padding:60px 32px 40px;background:var(--bg);border-top:1px solid var(--gray-line)}
+.foot-inner{max-width:1300px;margin:0 auto}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:60px;padding-bottom:50px;border-bottom:1px solid var(--gray-line)}
+.foot-brand .logo{margin-bottom:20px}
+.foot-brand p{font-size:14px;line-height:1.6;color:var(--gray);max-width:320px}
+.foot-col h4{font-size:11px;letter-spacing:.18em;font-weight:600;color:var(--blue);text-transform:uppercase;margin-bottom:18px}
+.foot-col a{display:block;color:var(--ink);text-decoration:none;font-size:14px;padding:5px 0;transition:color .25s,transform .25s}
+.foot-col a:hover{color:var(--blue);transform:translateX(3px)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:13px;color:var(--gray);flex-wrap:wrap;gap:20px}
+.foot-bottom a{color:var(--gray);text-decoration:none}
+.foot-bottom a:hover{color:var(--ink)}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .nav{padding:14px 20px}
+  .hero{padding:130px 22px 70px}
+  .hero-inner{grid-template-columns:1fr;gap:60px}
+  .hero h1{font-size:48px}
+  .hero-floater{display:none}
+  .affirmation,.pillars,.offerings,.work,.about,.masterclass{padding:80px 22px}
+  .aff-grid{grid-template-columns:1fr;gap:50px}
+  .ticker-pill{left:0;position:relative;margin-top:-20px}
+  .pillar-grid,.work-grid,.stats-inner{grid-template-columns:1fr;gap:20px}
+  .stat:not(:last-child)::after{display:none}
+  .offer{grid-template-columns:1fr;gap:30px;padding:40px 0}
+  .offer.reverse .offer-img{order:0}
+  .about-inner,.master-inner{grid-template-columns:1fr;gap:50px}
+  .foot-top{grid-template-columns:1fr;gap:40px}
+  .test-card{width:320px}
+  .values-track span{font-size:38px;gap:60px}
+  .values-track{gap:60px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP TICKER -->
+<div class="top-ticker">
+  <div class="ticker-track">
+    <span class="live">LAUNCHING FEBRUARY 2, 2026</span>
+    <span class="dot"></span>
+    <span>JOIN THE SHIFTCHANGE COMMUNITY WAITLIST</span>
+    <span class="dot"></span>
+    <span>FOUNDER PRICING AVAILABLE · $47/MONTH</span>
+    <span class="dot"></span>
+    <span>FOR ER & URGENT CARE CLINICIANS</span>
+    <span class="dot"></span>
+    <span class="live">LAUNCHING FEBRUARY 2, 2026</span>
+    <span class="dot"></span>
+    <span>JOIN THE SHIFTCHANGE COMMUNITY WAITLIST</span>
+    <span class="dot"></span>
+    <span>FOUNDER PRICING AVAILABLE · $47/MONTH</span>
+    <span class="dot"></span>
+    <span>FOR ER & URGENT CARE CLINICIANS</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="logo">
+    <div class="logo-wrap">
+      <div class="logo-mark">S</div>
+      <div class="logo-ring"></div>
+    </div>
+    <div class="logo-text">ShiftChange</div>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#work">Coaching</a>
+    <a href="#offerings">Webinars</a>
+    <a href="#masterclass">Masterclass</a>
+  </div>
+  <a href="#masterclass" class="cta-mini">
+    <span class="pulse"></span>
+    <span>Join community</span>
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Motion background: money + medical theme -->
+  <div class="motion-bg">
+    <div class="ecg-line ecg-1">
+      <svg viewBox="0 0 2400 120" preserveAspectRatio="none">
+        <path d="M0,60 L160,60 L172,55 L184,60 L240,60 L252,40 L260,80 L268,30 L276,75 L284,60 L380,60 L392,55 L400,45 L412,60 L520,60 L532,40 L540,85 L548,25 L556,70 L564,60 L700,60 L712,55 L724,60 L820,60 L832,40 L840,80 L848,30 L856,75 L864,60 L980,60 L992,55 L1000,45 L1012,60 L1120,60 L1132,40 L1140,85 L1148,25 L1156,70 L1164,60 L1300,60 L1312,55 L1324,60 L1420,60 L1432,40 L1440,80 L1448,30 L1456,75 L1464,60 L1580,60 L1592,55 L1600,45 L1612,60 L1720,60 L1732,40 L1740,85 L1748,25 L1756,70 L1764,60 L1900,60 L1912,55 L1924,60 L2020,60 L2032,40 L2040,80 L2048,30 L2056,75 L2064,60 L2180,60 L2192,55 L2200,45 L2212,60 L2320,60 L2332,40 L2340,85 L2348,25 L2356,70 L2364,60 L2400,60"/>
+      </svg>
+    </div>
+    <div class="ecg-line ecg-2">
+      <svg viewBox="0 0 2400 120" preserveAspectRatio="none">
+        <path d="M0,60 L200,60 L212,55 L224,60 L320,60 L332,40 L340,80 L348,30 L356,75 L364,60 L520,60 L532,55 L544,60 L640,60 L652,40 L660,85 L668,25 L676,70 L684,60 L840,60 L852,55 L860,45 L872,60 L980,60 L992,40 L1000,80 L1008,30 L1016,75 L1024,60 L1160,60 L1172,55 L1184,60 L1280,60 L1292,40 L1300,85 L1308,25 L1316,70 L1324,60 L1480,60 L1492,55 L1500,45 L1512,60 L1620,60 L1632,40 L1640,80 L1648,30 L1656,75 L1664,60 L1800,60 L1812,55 L1824,60 L1920,60 L1932,40 L1940,85 L1948,25 L1956,70 L1964,60 L2120,60 L2132,55 L2140,45 L2152,60 L2260,60 L2272,40 L2280,80 L2288,30 L2296,75 L2304,60 L2400,60"/>
+      </svg>
+    </div>
+
+    <!-- Floating money + medical icons -->
+    <span class="float-icon fi-1">$</span>
+    <span class="float-icon med fi-2">+</span>
+    <span class="float-icon fi-3">$</span>
+    <span class="float-icon med fi-4">+</span>
+    <span class="float-icon fi-5">$</span>
+    <span class="float-icon med fi-6">+</span>
+    <span class="float-icon fi-7">$</span>
+    <span class="float-icon med fi-8">+</span>
+    <span class="float-icon coin fi-9" style="font-size:60px;width:60px;height:60px"></span>
+    <span class="float-icon pill fi-10"></span>
+
+    <!-- Heart pulse icon -->
+    <div class="heart-pulse">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2">
+        <path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z" fill="var(--red)" fill-opacity=".3"/>
+      </svg>
+    </div>
+
+    <!-- Stock chart rising -->
+    <div class="stock-chart">
+      <svg viewBox="0 0 500 200" preserveAspectRatio="none">
+        <path d="M0,180 L60,165 L120,170 L180,140 L240,150 L300,110 L360,120 L420,70 L500,40"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag"><span class="blink"></span> ER & Urgent Care · Entrepreneurial Community</div>
+      <h1>
+        <span class="word">An</span>
+        <span class="word">entrepreneurial</span>
+        <span class="word">community</span>
+        <span class="word">for</span>
+        <span class="word"><span class="accent">emergency</span></span>
+        <span class="word"><span class="accent">medicine</span></span>
+        <span class="word">&</span>
+        <span class="word">urgent</span>
+        <span class="word">care</span>
+        <span class="word">professionals.</span>
+      </h1>
+      <p class="hero-sub">Learn 5 keys to freeing up more margin, time and focus outside the ER or clinic so you can launch your side-gig this month. <strong>Get instant access to the Side Hustle Accelerator Training.</strong></p>
+      <div class="hero-cta-row">
+        <a href="#masterclass" class="btn-primary">
+          <span>Get instant access</span>
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
+        <span class="btn-trust">Free · 23-min masterclass</span>
+      </div>
+    </div>
+
+    <!-- Custom Course Mockup (replaces broken image) -->
+    <div class="hero-visual">
+      <div class="course-mockup">
+        <div class="course-chrome">
+          <div class="traffic"><span></span><span></span><span></span></div>
+          <div class="url">shiftchange.com/accelerator</div>
+        </div>
+
+        <div class="course-video">
+          <div class="video-overlay">
+            <div class="video-top">
+              <div class="live-badge">LIVE TRAINING</div>
+              <div class="viewers"><span class="dot"></span> 247 watching</div>
+            </div>
+
+            <div class="video-center">
+              <div class="play-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="video-title-block">
+                <div class="preheader">FREE MASTERCLASS · 23 MIN</div>
+                <div class="title">The Side Hustle Accelerator</div>
+              </div>
+            </div>
+
+            <div class="video-bottom">
+              <div class="progress-row">
+                <span class="timestamp">14:32</span>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+                <span class="timestamp">23:42</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-body">
+          <div class="course-meta">
+            <div>
+              <div class="course-name">The Side Hustle Accelerator</div>
+              <div class="course-instructor">with Dr. Patrick O'Malley</div>
+            </div>
+            <div class="course-stats">
+              <div>
+                <div class="v">$800K</div>
+                <div class="s">SALES</div>
+              </div>
+              <div>
+                <div class="v">50+</div>
+                <div class="s">COACHED</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modules-list">
+            <div class="module">
+              <div class="check">✓</div>
+              <div class="label">Find your margin outside the ER</div>
+              <div class="duration">4:12</div>
+            </div>
+            <div class="module">
+              <div class="check">✓</div>
+              <div class="label">Build a roadmap that actually moves</div>
+              <div class="duration">5:48</div>
+            </div>
+            <div class="module active">
+              <div class="check">▶</div>
+              <div class="label">Monetize without picking up more shifts</div>
+              <div class="duration">6:20</div>
+            </div>
+            <div class="module locked">
+              <div class="check"></div>
+              <div class="label">5 keys to launch this month</div>
+              <div class="duration">4:55</div>
+            </div>
+            <div class="module locked">
+              <div class="check"></div>
+              <div class="label">Bonus: First 100 sales playbook</div>
+              <div class="duration">2:27</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-floater f1">
+        <div class="icon">$</div>
+        <div>
+          <div class="num">$800K+</div>
+          <div>Course Sales</div>
+        </div>
+      </div>
+      <div class="hero-floater f2">
+        <div class="icon">+</div>
+        <div>
+          <div class="num">50+</div>
+          <div>Physicians Coached</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES MARQUEE -->
+<section class="values-marquee">
+  <div class="values-track">
+    <span>Time</span>
+    <span>Freedom</span>
+    <span>Creativity</span>
+    <span>Purpose</span>
+    <span>Challenge</span>
+    <span>Time</span>
+    <span>Freedom</span>
+    <span>Creativity</span>
+    <span>Purpose</span>
+    <span>Challenge</span>
+  </div>
+</section>
+
+<!-- AFFIRMATION -->
+<section class="affirmation">
+  <div class="motion-bg">
+    <span class="float-icon fi-2">$</span>
+    <span class="float-icon med fi-5">+</span>
+    <span class="float-icon fi-7">$</span>
+    <span class="float-icon med fi-8">+</span>
+  </div>
+  <div class="aff-grid">
+    <div class="aff-text reveal">
+      <h2>You're a respected, hard-working <span class="accent">emergency</span> or <span class="accent">urgent care</span> clinician.</h2>
+      <p>You're at the top of your game, but you know something needs to shift. You're ready for more time, freedom, creativity, purpose, and challenge.</p>
+      <div class="belief">And you believe a new business or side-gig would unlock that for you — but you aren't sure how to replace your clinical income, find the time or energy, or what the next step is to move your idea forward.</div>
+    </div>
+    <div class="aff-visual reveal reveal-delay-2">
+      <div class="aff-deco-corner"></div>
+      <div class="aff-image">
+        <img src="https://static.showit.co/800/TgkpuP4EgteIjCW1H6wOKg/278045/6.png" alt="Emergency medicine clinician exploring a new path">
+      </div>
+      <div class="ticker-pill">
+        <span class="label">You're<br>Ready For</span>
+        <div class="vertical">
+          <div class="vertical-track">
+            <div>Time</div>
+            <div>Freedom</div>
+            <div>Creativity</div>
+            <div>Purpose</div>
+            <div>Challenge</div>
+            <div>Time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars">
+  <div class="motion-bg">
+    <div class="ecg-line ecg-1">
+      <svg viewBox="0 0 2400 120" preserveAspectRatio="none">
+        <path d="M0,60 L160,60 L172,55 L184,60 L240,60 L252,40 L260,80 L268,30 L276,75 L284,60 L380,60 L392,55 L400,45 L412,60 L520,60 L532,40 L540,85 L548,25 L556,70 L564,60 L700,60 L712,55 L724,60 L820,60 L832,40 L840,80 L848,30 L856,75 L864,60 L980,60 L992,55 L1000,45 L1012,60 L1120,60 L1132,40 L1140,85 L1148,25 L1156,70 L1164,60 L1300,60 L1312,55 L1324,60 L1420,60 L1432,40 L1440,80 L1448,30 L1456,75 L1464,60 L1580,60 L1592,55 L1600,45 L1612,60 L1720,60 L1732,40 L1740,85 L1748,25 L1756,70 L1764,60 L1900,60 L1912,55 L1924,60 L2020,60 L2032,40 L2040,80 L2048,30 L2056,75 L2064,60 L2180,60 L2192,55 L2200,45 L2212,60 L2320,60 L2332,40 L2340,85 L2348,25 L2356,70 L2364,60 L2400,60"/>
+      </svg>
+    </div>
+    <span class="float-icon fi-1">$</span>
+    <span class="float-icon med fi-3">+</span>
+    <span class="float-icon fi-6">$</span>
+    <span class="float-icon med fi-8">+</span>
+  </div>
+
+  <div class="pillars-head reveal">
+    <span class="label">— The Framework</span>
+    <h2>Here's how I can help you find <span class="accent">clarity</span> and build <span class="accent">momentum</span> while you still work your medical shifts.</h2>
+  </div>
+  <div class="pillar-grid">
+    <div class="pillar reveal reveal-delay-1">
+      <span class="pillar-num">01 — Margin</span>
+      <div class="pillar-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+      </div>
+      <h3>Margin</h3>
+      <p>Together, we'll figure out how to free up the time, energy and headspace to work on your side-gig without sacrificing more sleep and your sanity.</p>
+    </div>
+    <div class="pillar reveal reveal-delay-2">
+      <span class="pillar-num">02 — Movement</span>
+      <div class="pillar-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M3 12h16M14 6l6 6-6 6"/>
+        </svg>
+      </div>
+      <h3>Movement</h3>
+      <p>We'll break through your uncertainty and define a clear roadmap with next-step action items that's aligned with your skillset and goals.</p>
+    </div>
+    <div class="pillar reveal reveal-delay-3">
+      <span class="pillar-num">03 — Monetize</span>
+      <div class="pillar-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 6v12M9 9h5a2 2 0 0 1 0 4h-4a2 2 0 0 0 0 4h5"/>
+        </svg>
+      </div>
+      <h3>Monetize</h3>
+      <p>I'll help you clarify your offers and start generating flexible income that doesn't require you picking up more clinical shifts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERINGS -->
+<section class="offerings" id="offerings">
+  <div class="motion-bg">
+    <span class="float-icon fi-1">$</span>
+    <span class="float-icon med fi-4">+</span>
+    <span class="float-icon fi-5">$</span>
+    <span class="float-icon med fi-8">+</span>
+  </div>
+
+  <div class="offerings-inner">
+    <div class="offerings-head reveal">
+      <h2>Three ways to <span class="accent">plug in.</span></h2>
+      <div class="head-side">From free events to private mentorship — pick what fits where you are right now.</div>
+    </div>
+
+    <div class="offer reveal">
+      <span class="offer-num">01 / Free</span>
+      <div class="offer-img">
+        <img src="https://static.showit.co/800/LFSYo5aRsC9M3MpMdGvvqw/278045/pexels-tima-miroshnichenko-8376278.jpg" alt="Urgent care clinician attending a live webinar">
+      </div>
+      <div>
+        <h3>Attend a free webinar.</h3>
+        <p>Get access to a curated calendar of live group training calls every month with peers, industry experts, and myself that'll move you forward in your life and career. Join the email list so you don't miss an event.</p>
+        <p>Missed a call you really wanted to join? Watch the replay inside the ShiftChange Community.</p>
+        <a href="https://events.myshiftchange.com/" class="btn">See the event calendar
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="offer reverse reveal">
+      <span class="offer-num">02 / $47/mo</span>
+      <div class="offer-img">
+        <img src="https://static.showit.co/800/SI16XQPvZqI6P0aAG1wPXg/278045/pexels-vanessa-garcia-6325979.jpg" alt="Man at computer smiling because he joined the ShiftChange Community">
+      </div>
+      <div>
+        <h3>Join the community.</h3>
+        <p><strong>Founder Pricing Available.</strong> This private Circle community immediately expands your network and puts you in contact with other physician entrepreneurs that'll move you forward, faster. Includes private trainings and weekly group coaching calls.</p>
+        <div class="price">$47<small>/month</small></div>
+        <a href="https://community.myshiftchange.com/checkout/join-shiftchange" class="btn">Join the community
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="offer reveal">
+      <span class="offer-num">03 / 1:1</span>
+      <div class="offer-img">
+        <img src="https://static.showit.co/800/w7MzMIrflbDELthiiKInCg/278045/po_work_headshot.jpg" alt="Dr. Patrick O'Malley">
+      </div>
+      <div>
+        <h3>Monthly 1:1 coaching.</h3>
+        <p>This hands-on mentorship gives you practical, personal support and accountability every week. I enter into your world, speed up your results and open up my network of peers, partners and professionals to help you grow faster.</p>
+        <p>Includes 1 year access to the Community.</p>
+        <div class="price">$2,000<small>/month · 3-month minimum</small></div>
+        <a href="https://calendly.com/drpatrickomalley/15-min-discovery-call" class="btn">Book a 15-min discovery call
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK WITH ME -->
+<section class="work" id="work">
+  <div class="motion-bg">
+    <span class="float-icon fi-2">$</span>
+    <span class="float-icon med fi-6">+</span>
+    <span class="float-icon fi-7">$</span>
+  </div>
+  <div class="work-bg"></div>
+  <div class="work-inner">
+    <h2 class="reveal">Work with <span class="accent">me.</span></h2>
+    <p class="work-sub reveal reveal-delay-1">Here are the 3 ways I can help you go from feeling stuck to moving in a good direction.</p>
+    <div class="work-grid">
+      <a href="https://events.myshiftchange.com/" class="work-card reveal reveal-delay-1">
+        <div>
+          <div class="step">Step 01 — Listen in</div>
+          <h3>Attend a free event.</h3>
+        </div>
+        <div class="arrow">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+      </a>
+      <a href="https://community.myshiftchange.com/checkout/join-shiftchange" class="work-card reveal reveal-delay-2">
+        <div>
+          <div class="step">Step 02 — Connect</div>
+          <h3>Join the community.</h3>
+        </div>
+        <div class="arrow">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+      </a>
+      <a href="https://calendly.com/drpatrickomalley/15-min-discovery-call" class="work-card reveal reveal-delay-3">
+        <div>
+          <div class="step">Step 03 — Go deep</div>
+          <h3>Get coaching.</h3>
+        </div>
+        <div class="arrow">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="motion-bg">
+    <div class="ecg-line ecg-2">
+      <svg viewBox="0 0 2400 120" preserveAspectRatio="none">
+        <path d="M0,60 L200,60 L212,55 L224,60 L320,60 L332,40 L340,80 L348,30 L356,75 L364,60 L520,60 L532,55 L544,60 L640,60 L652,40 L660,85 L668,25 L676,70 L684,60 L840,60 L852,55 L860,45 L872,60 L980,60 L992,40 L1000,80 L1008,30 L1016,75 L1024,60 L1160,60 L1172,55 L1184,60 L1280,60 L1292,40 L1300,85 L1308,25 L1316,70 L1324,60 L1480,60 L1492,55 L1500,45 L1512,60 L1620,60 L1632,40 L1640,80 L1648,30 L1656,75 L1664,60 L1800,60 L1812,55 L1824,60 L1920,60 L1932,40 L1940,85 L1948,25 L1956,70 L1964,60 L2120,60 L2132,55 L2140,45 L2152,60 L2260,60 L2272,40 L2280,80 L2288,30 L2296,75 L2304,60 L2400,60"/>
+      </svg>
+    </div>
+    <span class="float-icon fi-1">$</span>
+    <span class="float-icon med fi-4">+</span>
+    <span class="float-icon fi-7">$</span>
+  </div>
+  <div class="testimonials-head">
+    <h2><span class="accent">Testimonials</span> from the people I've worked with.</h2>
+    <div class="count">04 / Featured</div>
+  </div>
+  <div class="test-marquee">
+    <div class="test-card">
+      <div class="quote-mark">"</div>
+      <p>Working with Dr. Patrick O'Malley has been nothing short of transformational. He's been a trusted mentor, colleague, and friend who helped me make one of the biggest transitions of my career — stepping outside of clinical care to launch my own business. Patrick has an incredible ability to connect people and ideas, and he's played a key role in aligning me with the right partners and supporters to help my business grow. I simply wouldn't be where I am today without his mentorship and belief in me.</p>
+      <div class="who">
+        <img src="https://static.showit.co/200/V6uDFeAYweKPe-qEK1zrIg/278045/erich_fogg_pa-c_pathway_to_pass_headshot_2erich_fogg_pa-c_pathway_to_pass_outside_1.jpg" alt="Erich Fogg">
+        <div>
+          <div class="who-name">Erich Fogg, PA-C, MMSc</div>
+          <div class="who-role">Founder of Pathway to Pass</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card">
+      <div class="quote-mark">"</div>
+      <p>Working with Dr. Patrick O'Malley has been a major asset for Ring Rescue. His insight into the urgent care space, along with the introductions he's facilitated, has accelerated our ability to reach the right clinicians and understand their needs. Patrick has a sharp eye for opportunities and consistently brings perspectives I wouldn't have considered on my own. He's become a trusted sounding board for strategy, research ideas, and market insights.</p>
+      <div class="who">
+        <img src="https://static.showit.co/200/HlqoIo9X02R3buKiOUZFAw/278045/kevin_spencer.jpg" alt="Dr. Kevin Spencer">
+        <div>
+          <div class="who-name">Dr. Kevin Spencer</div>
+          <div class="who-role">Co-Founder & CEO, Ring Rescue</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card">
+      <div class="quote-mark">"</div>
+      <p>Dr. Patrick O'Malley has been such an impactful person in my professional journey. When I first started creating content, Patrick was instrumental in taking my content creation to the next level. He opened doors to opportunities I never would have found on my own and connected me with multiple high-value people in the space who have been pivotal for my growth as a physician-creator and entrepreneur. If you're looking for someone who can coach, connect, and elevate you, Patrick is the real deal.</p>
+      <div class="who">
+        <img src="https://static.showit.co/200/lfKB81A4-GadFbz08Hsixg/278045/john_parente.jpg" alt="Dr. John Parente">
+        <div>
+          <div class="who-name">Dr. John Parente</div>
+          <div class="who-role">Social Media Entrepreneur</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card">
+      <div class="quote-mark">"</div>
+      <p>Patrick reached out to me on his own after seeing one of my LinkedIn posts, and that's how we first connected. He invited me into a Facebook community he manages for physicians, which has opened up a ton of unexpected opportunities, including collaborations that helped me build momentum for my own online educational course. He's accessible, responsive, easy to talk to, and genuinely invested in helping other physicians move forward with their goals.</p>
+      <div class="who">
+        <img src="https://static.showit.co/200/6V60D7UlGZsgXy6CmuTmCA/278045/shawn_segeren.jpg" alt="Dr. Shawn Segeren">
+        <div>
+          <div class="who-name">Dr. Shawn Segeren</div>
+          <div class="who-role">Founder & Director, Dynamic Simulation</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DUPLICATE for seamless loop -->
+    <div class="test-card">
+      <div class="quote-mark">"</div>
+      <p>Working with Dr. Patrick O'Malley has been nothing short of transformational. He's been a trusted mentor who helped me make one of the biggest transitions of my career — stepping outside of clinical care to launch my own business.</p>
+      <div class="who">
+        <img src="https://static.showit.co/200/V6uDFeAYweKPe-qEK1zrIg/278045/erich_fogg_pa-c_pathway_to_pass_headshot_2erich_fogg_pa-c_pathway_to_pass_outside_1.jpg" alt="Erich Fogg">
+        <div>
+          <div class="who-name">Erich Fogg, PA-C, MMSc</div>
+          <div class="who-role">Founder of Pathway to Pass</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="quote-mark">"</div>
+      <p>Patrick has a sharp eye for opportunities and consistently brings perspectives I wouldn't have considered on my own. He's become a trusted sounding board for strategy and market insights.</p>
+      <div class="who">
+        <img src="https://static.showit.co/200/HlqoIo9X02R3buKiOUZFAw/278045/kevin_spencer.jpg" alt="Dr. Kevin Spencer">
+        <div>
+          <div class="who-name">Dr. Kevin Spencer</div>
+          <div class="who-role">Co-Founder & CEO, Ring Rescue</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="motion-bg">
+    <span class="float-icon fi-1">$</span>
+    <span class="float-icon med fi-3">+</span>
+    <span class="float-icon fi-5">$</span>
+    <span class="float-icon med fi-8">+</span>
+  </div>
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-img">
+        <img src="https://static.showit.co/800/w7MzMIrflbDELthiiKInCg/278045/po_work_headshot.jpg" alt="Dr. Patrick O'Malley">
+      </div>
+      <div class="about-badge">Founder<br>& Coach</div>
+    </div>
+    <div class="about-text reveal reveal-delay-2">
+      <span class="label">— Meet the founder</span>
+      <h2>Hi, I'm <span class="accent">Dr. Patrick O'Malley.</span></h2>
+      <p>If you read this far, we're probably a lot alike. I know what it's like to love helping people but at the same time feeling burnt-out, dreading another shift and feeling like you're stuck in your own version of Groundhog Day (just in scrubs).</p>
+      <p>I've always known I was never meant to just be a physician and have started (and failed at) multiple side-gigs over the years — laser tattoo removal, botox, hospice work, real estate, consulting, medical devices and online digital products.</p>
+      <p>I've sold over $800,000 in digital courses online, picked up many lessons and contacts along the way, and now spend my energy helping emergency and urgent care clinicians just like you start and grow your side-gigs faster and smoother than I ever did.</p>
+      <div class="about-quote">People say "connecting" is my superpower — so if I can't help you, I probably know someone who can.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="motion-bg">
+    <span class="float-icon fi-1">$</span>
+    <span class="float-icon med fi-4">+</span>
+    <span class="float-icon fi-7">$</span>
+  </div>
+  <div class="stats-inner">
+    <div class="stat reveal">
+      <span class="num" data-target="800" data-suffix="K+">0<span class="accent">K+</span></span>
+      <span class="label">Digital course sales</span>
+    </div>
+    <div class="stat reveal reveal-delay-1">
+      <span class="num" data-target="20" data-suffix="+">0<span class="accent">+</span></span>
+      <span class="label">Years in the ER</span>
+    </div>
+    <div class="stat reveal reveal-delay-2">
+      <span class="num" data-target="50" data-suffix="+">0<span class="accent">+</span></span>
+      <span class="label">Physicians coached</span>
+    </div>
+  </div>
+</section>
+
+<!-- MASTERCLASS -->
+<section class="masterclass" id="masterclass">
+  <div class="motion-bg">
+    <div class="ecg-line ecg-1">
+      <svg viewBox="0 0 2400 120" preserveAspectRatio="none">
+        <path d="M0,60 L160,60 L172,55 L184,60 L240,60 L252,40 L260,80 L268,30 L276,75 L284,60 L380,60 L392,55 L400,45 L412,60 L520,60 L532,40 L540,85 L548,25 L556,70 L564,60 L700,60 L712,55 L724,60 L820,60 L832,40 L840,80 L848,30 L856,75 L864,60 L980,60 L992,55 L1000,45 L1012,60 L1120,60 L1132,40 L1140,85 L1148,25 L1156,70 L1164,60 L1300,60 L1312,55 L1324,60 L1420,60 L1432,40 L1440,80 L1448,30 L1456,75 L1464,60 L1580,60 L1592,55 L1600,45 L1612,60 L1720,60 L1732,40 L1740,85 L1748,25 L1756,70 L1764,60 L1900,60 L1912,55 L1924,60 L2020,60 L2032,40 L2040,80 L2048,30 L2056,75 L2064,60 L2180,60 L2192,55 L2200,45 L2212,60 L2320,60 L2332,40 L2340,85 L2348,25 L2356,70 L2364,60 L2400,60"/>
+      </svg>
+    </div>
+    <span class="float-icon fi-2">$</span>
+    <span class="float-icon med fi-5">+</span>
+    <span class="float-icon fi-8">$</span>
+  </div>
+  <div class="master-orb"></div>
+  <div class="master-inner">
+    <!-- Reuse course mockup mini-version -->
+    <div class="master-mockup">
+      <div class="course-mockup">
+        <div class="course-chrome">
+          <div class="traffic"><span></span><span></span><span></span></div>
+          <div class="url">shiftchange.com/masterclass</div>
+        </div>
+        <div class="course-video">
+          <div class="video-overlay">
+            <div class="video-top">
+              <div class="live-badge">FREE TRAINING</div>
+              <div class="viewers"><span class="dot"></span> 247 watching</div>
+            </div>
+            <div class="video-center">
+              <div class="play-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="video-title-block">
+                <div class="preheader">23-MIN MASTERCLASS</div>
+                <div class="title">5 Keys to Your Side-Gig</div>
+              </div>
+            </div>
+            <div class="video-bottom">
+              <div class="progress-row">
+                <span class="timestamp">04:18</span>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+                <span class="timestamp">23:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="master-text reveal">
+      <span class="label"><span class="dot"></span> Free mini training</span>
+      <h2>Know you want to prioritize your <span class="accent">side-gig</span> but aren't sure where to start?</h2>
+      <p>Watch my 23-min masterclass to learn 5 practical strategies to get you moving forward in your side-gig or new business venture today.</p>
+      <div>
+        <span class="duration">⏱ 23 min</span>
+        <span class="duration">★ Free access</span>
+      </div>
+      <div style="margin-top:30px">
+        <a href="#" class="btn-primary" style="background:var(--bg);color:var(--ink)">
+          <span>Get instant access</span>
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIANT BRAND -->
+<div class="giant-brand">
+  <div class="giant-brand-text">Shift<span class="accent">Change</span>.</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#" class="logo">
+          <div class="logo-wrap"><div class="logo-mark">S</div><div class="logo-ring"></div></div>
+          <div class="logo-text">ShiftChange</div>
+        </a>
+        <p>An entrepreneurial community for emergency medicine and urgent care professionals.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navigate</h4>
+        <a href="#masterclass">Mini training</a>
+        <a href="https://events.myshiftchange.com/">Free events</a>
+        <a href="#offerings">Community</a>
+        <a href="#work">Coaching</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="foot-col">
+        <h4>Connect</h4>
+        <a href="https://www.instagram.com/drpatrickomalley/">Instagram</a>
+        <a href="https://www.linkedin.com/in/dr-patrick-omalley/">LinkedIn</a>
+        <a href="https://community.myshiftchange.com/">Community login</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2024 – 2026 ShiftChange · All Rights Reserved</div>
+      <div style="display:flex;gap:24px"><a href="#">Legal</a><a href="#">Site Credit</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Animated counters
+const counters = document.querySelectorAll('.stat .num');
+const animate = (el,target,suffix) => {
+  let current = 0;
+  const duration = 1800;
+  const start = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    current = Math.floor(eased * target);
+    el.innerHTML = current + '<span class="accent">' + suffix + '</span>';
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+
+// Reveal on scroll
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting){
+      e.target.classList.add('in');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// Counter
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting){
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix;
+      animate(el, target, suffix);
+      counterObs.unobserve(el);
+    }
+  });
+}, {threshold:0.4});
+counters.forEach(c => counterObs.observe(c));
+
+// Cursor parallax for hero orbs
+document.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 24;
+  const y = (e.clientY / window.innerHeight - 0.5) * 24;
+  document.querySelectorAll('.hero .orb').forEach((orb, i) => {
+    const factor = (i + 1) * 0.5;
+    orb.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
+  });
+});
+</script>
+
+</body>
+</html>
